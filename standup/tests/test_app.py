@@ -107,10 +107,12 @@ class AppTestCase(unittest.TestCase):
 
     def test_delete_status_validation(self):
         """Verify validation of required fields"""
+        s = status(save=True)
+
         # Missing id
         data = json.dumps({
             'api_key': settings.API_KEY,
-            'user': 'r1cky'})
+            'user': s.user.username})
         response = self.app.delete(
             '/api/v1/status/', data=data, content_type='application/json')
         self.assertEqual(response.status_code, 400)
@@ -118,17 +120,38 @@ class AppTestCase(unittest.TestCase):
         # Missing user
         data = json.dumps({
             'api_key': settings.API_KEY,
-            'id': 1})
+            'id': s.id})
         response = self.app.delete(
             '/api/v1/status/', data=data, content_type='application/json')
         self.assertEqual(response.status_code, 400)
 
     def test_delete_status_unauthorized(self):
         """Test that only user who created the status can delete it"""
-        s= status(save=True)
+        s = status(save=True)
         data = json.dumps({
             'api_key': settings.API_KEY,
             'user': s.user.username + '123',
+            'id': s.id})
+        response = self.app.delete(
+            '/api/v1/status/', data=data, content_type='application/json')
+        self.assertEqual(response.status_code, 403)
+
+    def test_delete_status_invalid_api_key(self):
+        """Request with invalid API key should return 403"""
+        s = status(save=True)
+        data = json.dumps({
+            'api_key': settings.API_KEY + '123',
+            'user': s.user.username,
+            'id': s.id})
+        response = self.app.delete(
+            '/api/v1/status/', data=data, content_type='application/json')
+        self.assertEqual(response.status_code, 403)
+
+    def test_delete_status_missing_api_key(self):
+        """Request with missing API key should return 403"""
+        s = status(save=True)
+        data = json.dumps({
+            'user': s.user.username,
             'id': s.id})
         response = self.app.delete(
             '/api/v1/status/', data=data, content_type='application/json')
