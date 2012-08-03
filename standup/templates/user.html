@@ -1,4 +1,4 @@
-{% from 'includes/macros.html' import show_statuses, user_banner %}
+{% from 'includes/macros.html' import show_statuses, user_banner, date_range %}
 
 {% extends "base.html" %}
 
@@ -9,7 +9,7 @@
 {% block content %}
   <div class="grid_8">
     {{ user_banner(user) }}
-    {% set statuses = user.recent_statuses() %}
+    {{ date_range(url_for('user', slug=user.username), dates=dates) }}
     {{ show_statuses(statuses, show_user=False) }}
   </div>
 {% endblock %}
