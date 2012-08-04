@@ -19,6 +19,7 @@ class AppTestCase(unittest.TestCase):
         app.db.create_all()
 
     def tearDown(self):
+        app.db.session.remove()
         os.close(self.db_fd)
         os.unlink(app.app.config['DATABASE'])
 
