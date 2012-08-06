@@ -42,8 +42,7 @@ Migrations
 
 To enable versioning on the DB use::
 
-  $ cd standup
-  $ python migrations/manage.py version_control sqlite:///standup_app.db migrations
+  $ ./standup/migrations.py version_control
 
 To run migrations use::
 
