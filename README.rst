@@ -37,6 +37,14 @@ To setup a local dev environment for hacking::
     $ python standup/app.py
 
 
+Migrations
+==========
+
+To run migrations use::
+
+  $ ./standup/migrations.py upgrade
+
+
 Testing
 =======
 
