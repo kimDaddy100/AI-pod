@@ -40,6 +40,10 @@ To setup a local dev environment for hacking::
 Migrations
 ==========
 
+To enable versioning on the DB use::
+
+  $ python standup/migrations/manage.py version_control sqlite:///standup_app.db migrations
+
 To run migrations use::
 
   $ ./standup/migrations.py upgrade
