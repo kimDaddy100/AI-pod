@@ -1,5 +1,5 @@
 import hashlib
-import os
+import os, re
 from datetime import datetime, date, timedelta
 from functools import wraps
 from bleach import clean, linkify
@@ -9,7 +9,6 @@ from flask import (Flask, render_template, request, redirect, url_for,
 from flask.ext.sqlalchemy import SQLAlchemy
 
 import settings
-
 
 app = Flask(__name__)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
@@ -309,6 +308,9 @@ def gravatar_url(email):
 
 @app.template_filter('format_update')
 def format_update(update):
+    update = re.sub(r'(bug #?(\d+))',
+        r'<a href="http://bugzilla.mozilla.org/show_bug.cgi?id=\2">\1</a>',
+        update, flags=re.I)
     update = clean(update)
     return linkify(update)
 

@@ -83,9 +83,7 @@
           {{ status.created|dateformat('%-I:%M %p') }}
         </time>
       </a>
-      {% autoescape false %}
-        {{ status.content_html|format_update }}
-      {% endautoescape %}
+      {{ status.content_html|format_update|safe }}
     </li>
   {% endfor %}
   {% if statuses.items %}
@@ -122,9 +120,7 @@
         {% endif %}
       </div>
       <span class="post-time">{{ status.created|dateformat('{S} %B %Y') }} at {{ status.created|dateformat('%-I:%M %p')|lower }}</span>
-      {% autoescape false %}
-        {{ status.content_html|format_update }}
-      {% endautoescape %}
+      {{ status.content_html|format_update|safe }}
     </li>
   </ul>
 {% endmacro %}
