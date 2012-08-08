@@ -308,10 +308,10 @@ def gravatar_url(email):
 
 @app.template_filter('format_update')
 def format_update(update):
-    update = re.sub(r'(bug #?(\d+))',
-        r'<a href="http://bugzilla.mozilla.org/show_bug.cgi?id=\2">\1</a>',
-        update, flags=re.I)
     update = clean(update)
+    update = re.sub(r'(bug #?(\d+))',
+        r'<a href="http://bugzilla.mozilla.org/show_bug.cgi?id=\2" target="_blank">\1</a>',
+        update, flags=re.I)
     return linkify(update)
 
 
