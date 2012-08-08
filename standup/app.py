@@ -2,6 +2,7 @@ import hashlib
 import os
 from datetime import datetime, date, timedelta
 from functools import wraps
+from bleach import clean, linkify
 
 from flask import (Flask, render_template, request, redirect, url_for,
                    jsonify, make_response)
@@ -304,6 +305,12 @@ def gravatar_url(email):
     m = hashlib.md5(email.lower())
     hash = m.hexdigest()
     return 'http://www.gravatar.com/avatar/' + hash
+
+
+@app.template_filter('format_update')
+def format_update(update):
+    update = clean(update)
+    return linkify(update)
 
 
 @app.context_processor
