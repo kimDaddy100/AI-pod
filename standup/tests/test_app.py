@@ -6,7 +6,7 @@ import unittest
 from standup import app
 from standup.app import User, Project, Status
 from standup import settings
-from standup.tests import status
+from standup.tests import status, user
 
 class AppTestCase(unittest.TestCase):
 
@@ -149,3 +149,26 @@ class AppTestCase(unittest.TestCase):
             '/api/v1/status/%s/' % s.id, data=data,
             content_type='application/json')
         self.assertEqual(response.status_code, 403)
+
+    def test_update_user(self):
+        """Test updating of the user settings"""
+
+        # Check that a user can update their own information
+        u = user(save=True)
+        data = json.dumps({
+            'api_key': settings.API_KEY,
+            'user': u.username,
+            'email': 'test@test.com',
+            'github_handle': 'test',
+            'name': 'Test'})
+        response = self.app.post(
+            '/api/v1/user/%s/' % u.id, data=data,
+            content_type='application/json')
+        self.assertEqual(response.status_code, 200)
+
+        # Verify that the user was changed
+        u = app.db.session.query(User).get(u.id)
+
+        self.assertEqual(u.email, 'test@test.com')
+        self.assertEqual(u.github_handle, 'test')
+        self.assertEqual(u.name, 'Test')
