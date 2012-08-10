@@ -248,8 +248,8 @@ def delete_status(id):
 
     The status to be deleted should be posted as JSON using 'application/json as
     the content type. The posted JSON needs to have 2 required fields:
-    * user (the username)
-    * api_key
+        * user (the username)
+        * api_key
 
     An example of the JSON:
 
@@ -301,7 +301,8 @@ def update_user(id):
             "user": "r1cky",
             "email": "ricky@email.com"
             "api_key": "qwertyuiopasdfghjklzxcvbnm1234567890"
-        }"""
+        }
+    """
 
     # The data we need
     username = request.json.get('user')
