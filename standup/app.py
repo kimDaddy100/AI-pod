@@ -282,12 +282,12 @@ def delete_status(id):
 
 @app.route('/api/v1/user/<id>/', methods=['POST'])
 @api_key_required
-def update_user(id):
+def update_user(username):
     """Update settings for an existing user.
 
     The settings to be deleted should be posted as JSON using 'application/json
     as the content type. The posted JSON needs to have 2 required fields:
-        * user (the username of the )
+        * user (the username of the IRC user)
         * api_key
 
     You may optionally supply the following settings to overwrite their values:
@@ -305,15 +305,20 @@ def update_user(id):
     """
 
     # The data we need
-    username = request.json.get('user')
+    authorname = request.json.get('user')
 
     if not username:
         return make_response(
             jsonify(dict(error='Missing required fields')), 400)
 
-    author = User.query.filter(User.username==username)[0]
+    author = User.query.filter(User.username==authorname)[0]
 
-    user = User.query.get(id)
+    user = User.query.filter(User.username==username)
+
+    if not user.count():
+        return make_response(jsonify(dict(error='User does not exist.')), 400)
+    else:
+        user = user[0]
 
     if author.username != user.username and author.is_admin == False:
         return make_response(
