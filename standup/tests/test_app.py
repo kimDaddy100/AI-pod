@@ -168,7 +168,7 @@ class AppTestCase(unittest.TestCase):
             'github_handle': 'test',
             'name': 'Test'})
         response = self.app.post(
-            '/api/v1/user/%s/' % u.id, data=data,
+            '/api/v1/user/%s/' % u.username, data=data,
             content_type='application/json')
         self.assertEqual(response.status_code, 200)
 
@@ -197,7 +197,7 @@ class AppTestCase(unittest.TestCase):
             'github_handle': 'test',
             'name': 'Test'})
         response = self.app.post(
-            '/api/v1/user/%s/' % uid, data=data,
+            '/api/v1/user/%s/' % username, data=data,
             content_type='application/json')
         self.assertEqual(response.status_code, 200)
 

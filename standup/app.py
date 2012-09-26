@@ -356,7 +356,7 @@ def update_user(username):
     else:
         user = user[0]
 
-    if author.username != user.username and author.is_admin == False:
+    if author.username != user.username and not author.is_admin:
         return make_response(
             jsonify(dict(error='You cannot modify this user.')), 403)
 
