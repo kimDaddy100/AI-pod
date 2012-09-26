@@ -68,15 +68,6 @@ class AppTestCase(unittest.TestCase):
             '/api/v1/status/', data=data, content_type='application/json')
         self.assertEqual(response.status_code, 400)
 
-        # Missing project
-        data = json.dumps({
-            'api_key': settings.API_KEY,
-            'user': 'r1cky',
-            'content': 'bug 123456'})
-        response = self.app.post(
-            '/api/v1/status/', data=data, content_type='application/json')
-        self.assertEqual(response.status_code, 400)
-
         # Missing content
         data = json.dumps({
             'api_key': settings.API_KEY,

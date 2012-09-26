@@ -240,7 +240,7 @@ def create_status():
     content = request.json.get('content')
 
     # Validate we have the required fields.
-    if not (username and project_slug and content):
+    if not (username and content):
         return make_response(
             jsonify(dict(error='Missing required fields.')), 400)
 
@@ -254,15 +254,18 @@ def create_status():
         db.session.commit()
 
     # Get or create the project
-    project = Project.query.filter_by(slug=project_slug).first()
-    if not project:
-        project = Project(slug=project_slug, name=project_slug)
-        db.session.add(project)
-        db.session.commit()
+    if project_slug:
+        project = Project.query.filter_by(slug=project_slug).first()
+        if not project:
+            project = Project(slug=project_slug, name=project_slug)
+            db.session.add(project)
+            db.session.commit()
 
     # Create the status
-    status = Status(project_id=project.id, user_id=user.id, content=content,
+    status = Status(user_id=user.id, content=content,
                     content_html=content)
+    if project:
+        status.project_id = project.id
     db.session.add(status)
     db.session.commit()
 
