@@ -106,6 +106,9 @@ class AppTestCase(unittest.TestCase):
             'content': 'test update'})
         response = self.app.post(
             '/api/v1/status/', data=data, content_type='application/json')
+        self.assertEqual(response.status_code, 200)
+
+        # Verify the status was created
         self.assertEqual(Status.query.first().content, 'test update')
 
     def test_delete_status(self):
