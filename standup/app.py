@@ -218,7 +218,7 @@ def create_status():
     """Post a new status.
 
     The status should be posted as JSON using 'application/json' as the
-    content type. The posted JSON needs to have 4 required fields:
+    content type. The posted JSON needs to have 3 required fields:
         * user (the username)
         * content
         * api_key
