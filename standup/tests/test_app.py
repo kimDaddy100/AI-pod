@@ -98,6 +98,16 @@ class AppTestCase(unittest.TestCase):
             '/api/v1/status/', data=data, content_type='application/json')
         self.assertEqual(response.status_code, 403)
 
+    def test_create_status_no_project(self):
+        """Statuses can be created without a project"""
+        data = json.dumps({
+            'api_key': settings.API_KEY,
+            'user': 'r1cky',
+            'content': 'test update'})
+        response = self.app.post(
+            '/api/v1/status/', data=data, content_type='application/json')
+        self.assertEqual(Status.query.first().content, 'test update')
+
     def test_delete_status(self):
         """Test deletion of a status"""
         s = status(save=True)

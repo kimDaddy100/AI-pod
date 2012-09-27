@@ -83,8 +83,7 @@ class Status(db.Model):
     user_id = db.Column(db.Integer, db.ForeignKey('user.id'))
     user = db.relationship(
         'User', backref=db.backref('statuses', lazy='dynamic'))
-    project_id = db.Column(
-        db.Integer, db.ForeignKey('project.id'), nullable=False)
+    project_id = db.Column(db.Integer, db.ForeignKey('project.id'))
     project = db.relationship(
         'Project', backref=db.backref('statuses', lazy='dynamic'))
     content = db.Column(db.Text)
@@ -221,7 +220,6 @@ def create_status():
     The status should be posted as JSON using 'application/json' as the
     content type. The posted JSON needs to have 4 required fields:
         * user (the username)
-        * project (the slug)
         * content
         * api_key
 
@@ -262,9 +260,8 @@ def create_status():
             db.session.commit()
 
     # Create the status
-    status = Status(user_id=user.id, content=content,
-                    content_html=content)
-    if project:
+    status = Status(user_id=user.id, content=content, content_html=content)
+    if project_slug and project:
         status.project_id = project.id
     db.session.add(status)
     db.session.commit()
