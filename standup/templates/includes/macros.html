@@ -63,7 +63,7 @@
       </div>
     {% endif %}
   {% endfor %}
-  {% if len(statuses.items) == 0 %}
+  {% if not statuses.items %}
     <div class="notice">No status updates available.</div>
   {% endif %}
   {% if statuses.has_prev or statuses.has_next %}

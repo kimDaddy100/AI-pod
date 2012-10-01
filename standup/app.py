@@ -396,10 +396,10 @@ def gravatar_url(email, size=None):
     if settings.DEBUG:
         url += '?d=mm'
     else:
-        url += '?d=' + settings.SITE_URL + url_for('static', filename='img/default-avatar.png')
+        url += '?d=%s%s' % settings.SITE_URL, url_for('static', filename='img/default-avatar.png')
 
     if size:
-        url += '&s=' + str(size)
+        url += '&s=%s' % size
     return url
 
 
@@ -486,10 +486,6 @@ def bootstrap():
     #Add Jinja extensions
     app.jinja_env.add_extension('helpers.jinja2.ifchanged.IfChangedExtension')
 
-    # Make python functions available within Jinja
-    app.jinja_env.globals.update(len=len, today=date.today(),
-                                 yesterday=date.today() - timedelta(1))
-
     # Jinja global variables
     projects = Project.query.order_by(Project.name).filter(Project.statuses.any())
     teams = Team.query.order_by(Team.name).all()
@@ -500,7 +496,8 @@ def bootstrap():
         user = None
 
     app.jinja_env.globals.update(projects = list(projects), teams = teams,
-                                 current_user = user)
+                                 current_user = user, today=date.today(),
+                                 yesterday=date.today() - timedelta(1))
 
 
 if __name__ == '__main__':
