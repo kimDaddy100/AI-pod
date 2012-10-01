@@ -413,7 +413,7 @@ def format_update(update, project=None):
         return attrs
 
     # Remove icky stuff.
-    formatted = clean(update)
+    formatted = clean(update, tags=[])
 
     # Linkify "bug #n" and "bug n" text.
     formatted = re.sub(r'(bug) #?(\d+)',
