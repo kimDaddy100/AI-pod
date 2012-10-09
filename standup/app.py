@@ -12,7 +12,7 @@ from urllib import urlencode
 import settings
 
 app = Flask(__name__)
-app.debug = getattr(settings, DEBUG, False)
+app.debug = getattr(settings, 'DEBUG', False)
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
     'DATABASE_URL', 'sqlite:///standup_app.db')
 app.secret_key = settings.SESSION_SECRET

@@ -36,7 +36,7 @@ def db_downgrade(version):
     if v1 == v2:
         print 'No changes made.'
     else:
-        print 'Downgrading: %s ... %s' % (v1, v2)
+        print 'Downgraded: %s ... %s' % (v1, v2)
 
 @manager.command
 def db_upgrade():
@@ -46,9 +46,9 @@ def db_upgrade():
     v2 = get_db_version()
 
     if v1 == v2:
-        print 'Database already up to date.'
+        print 'Database already up-to-date.'
     else:
-        print 'Upgrading: %s ... %s' % (v1, v2)
+        print 'Upgraded: %s ... %s' % (v1, v2)
 
 @manager.command
 def db_version():
