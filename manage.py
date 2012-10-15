@@ -55,5 +55,10 @@ def db_version():
     """Get the current version of the database"""
     print get_db_version()
 
+@manager.command
+def new_migration(description):
+    migrate_api.script(description, db_repo)
+    print 'New migration script created.'
+
 if __name__ == '__main__':
     manager.run()
