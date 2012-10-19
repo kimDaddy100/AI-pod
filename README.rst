@@ -62,7 +62,7 @@ Migrations
 
 To run migrations use::
 
-  $ ./standup/migrations.py upgrade
+  $ ./manage.py db_upgrade
 
 
 Configuration
