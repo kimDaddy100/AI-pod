@@ -425,7 +425,7 @@ def gravatar_url(email, size=None):
 
     qs = {}
 
-    if settings.DEBUG:
+    if getattr(settings, 'DEBUG', False) or not hasattr(settings, 'SITE_URL'):
         qs['d'] = 'mm'
     else:
         qs['d'] = settings.SITE_URL + url_for('static', filename='img/default-avatar.png')
