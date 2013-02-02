@@ -23,11 +23,9 @@ register_error_handlers(app)
 register_filters(app)
 
 # Register blueprints
-for bp in settings.BLUEPRINTS:
-    bp = __import__(bp, fromlist=['blueprint'])
-    blueprint = getattr(bp, 'blueprint')
-    app.register_blueprint(blueprint)
-
+for blueprint in settings.BLUEPRINTS:
+    app.register_blueprint(getattr(
+        __import__(blueprint, fromlist=['blueprint']), 'blueprint'))
 
 @app.context_processor
 def inject_page():
