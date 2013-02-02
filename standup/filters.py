@@ -69,3 +69,4 @@ def register_filters(app):
             formatted = '%s <div class="tags">%s</div>' % (formatted, tags_html)
     
         return formatted
+    
