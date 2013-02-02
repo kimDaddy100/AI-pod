@@ -50,6 +50,7 @@ def inject_page():
 
 @app.before_request
 def bootstrap():
+    # Imports happen here to avoid circular import
     from standup.apps.status.models import Project
     from standup.apps.users.models import Team, User
 
