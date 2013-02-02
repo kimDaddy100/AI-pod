@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from flask import Flask, render_template, request, session
 from flask.ext.sqlalchemy import SQLAlchemy
 from flask.ext.markdown import Markdown
+from standup.filters import register_filters
 
 app = Flask(__name__)
 app.debug = getattr(settings, 'DEBUG', False)
@@ -13,7 +14,6 @@ app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get(
 app.secret_key = settings.SESSION_SECRET
 db = SQLAlchemy(app)
 Markdown(app)
-
 
 def forbidden(error=None):
     error = error or 'You shall not pass!'
@@ -41,7 +41,6 @@ app.register_error_handler(403, forbidden)
 app.register_error_handler(404, page_not_found)
 app.register_error_handler(500, something_broke)
 
-from standup.filters import register_filters
 register_filters(app)
 
 @app.context_processor

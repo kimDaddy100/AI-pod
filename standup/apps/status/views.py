@@ -121,7 +121,7 @@ def statusize():
     # Try to go back from where we came.
     redirect_url = request.form.get('redirect_to',
         request.headers.get('referer',
-            url_for('index')))
+            url_for('status.index')))
     return redirect(redirect_url)
 
 

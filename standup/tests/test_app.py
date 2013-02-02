@@ -6,7 +6,9 @@ import unittest
 from nose.tools import ok_, eq_
 
 from standup import app
-from standup.app import User, Project, Status, format_update, TAG_TMPL
+from standup.apps.status.models import Project, Status
+from standup.apps.users.models import User
+from standup.filters import format_update, TAG_TMPL
 from standup import settings
 from standup.tests import status, user
 
