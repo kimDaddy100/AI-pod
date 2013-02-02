@@ -1,7 +1,7 @@
 from flask import (Blueprint, redirect, render_template, request, session,
                    url_for)
 from standup.app import db
-from standup.app import forbidden, page_not_found
+from standup.errors import forbidden, page_not_found
 from standup.apps.status.helpers import enddate, paginate, startdate
 from standup.apps.status.models import Project, Status
 from standup.apps.users.models import Team, User

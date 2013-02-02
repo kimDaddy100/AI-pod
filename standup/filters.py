@@ -7,6 +7,12 @@ from urllib import urlencode
 
 TAG_TMPL = '{0} <span class="tag tag-{1}">{2}</span>'
 
+def register_filters(app):
+    app.add_template_filter(dateformat)
+    app.add_template_filter(gravatar_url)
+    app.add_template_filter(format_update)
+
+
 def dateformat(date, fmt='%Y-%m-%d'):
     def suffix(d):
         suffixes = {1: 'st', 2: 'nd', 3: 'rd'}
@@ -67,8 +73,3 @@ def format_update(update, project=None):
         formatted = '%s <div class="tags">%s</div>' % (formatted, tags_html)
 
     return formatted
-
-def register_filters(app):
-    app.add_template_filter(dateformat)
-    app.add_template_filter(gravatar_url)
-    app.add_template_filter(format_update)

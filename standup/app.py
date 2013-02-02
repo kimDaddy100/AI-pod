@@ -1,9 +1,10 @@
 import os
 import settings
 from datetime import date, timedelta
-from flask import Flask, render_template, request, session
+from flask import Flask, request, session
 from flask.ext.sqlalchemy import SQLAlchemy
 from flask.ext.markdown import Markdown
+from standup.errors import register_error_handlers
 from standup.filters import register_filters
 
 app = Flask(__name__)
@@ -15,33 +16,18 @@ app.secret_key = settings.SESSION_SECRET
 db = SQLAlchemy(app)
 Markdown(app)
 
-def forbidden(error=None):
-    error = error or 'You shall not pass!'
-    return render_template('403.html', error=error), 403
+# Register error handlers
+register_error_handlers(app)
 
-
-def page_not_found(error=None):
-    error = error or 'Oops! The page you are looking for does not exist.'
-    return render_template('404.html', error=error), 404
-
-
-def something_broke(error=None):
-    error = error or 'Oops! Stood up too fast and feeling woozy.'
-    return render_template('500.html', error=error), 500
+# Register template filters
+register_filters(app)
 
 # Register blueprints
-
 for bp in settings.BLUEPRINTS:
     bp = __import__(bp, fromlist=['blueprint'])
     blueprint = getattr(bp, 'blueprint')
     app.register_blueprint(blueprint)
 
-
-app.register_error_handler(403, forbidden)
-app.register_error_handler(404, page_not_found)
-app.register_error_handler(500, something_broke)
-
-register_filters(app)
 
 @app.context_processor
 def inject_page():
