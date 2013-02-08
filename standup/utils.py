@@ -14,6 +14,7 @@ def slugify(text, delim=u'-'):
 
 
 def json_requested():
+    """Check if json is the preferred output format for the request."""
     best = request.accept_mimetypes.best_match(
         ['application/json', 'text/html'])
     return (best == 'application/json' and
@@ -22,5 +23,8 @@ def json_requested():
 
 
 def jsonify(obj):
+    """Dump an object to JSON and create a Response object from the dump.
+    Unlike Flask's native implementation, this works on lists.
+    """
     dump = json.dumps(obj)
     return Response(dump, mimetype='application/json')
