@@ -12,25 +12,23 @@ def api_error(code, message):
     return jsonify(error), code
 
 
-def forbidden(error=None):
-    error = error or 'You shall not pass!'
+def error(code, message, template):
     if json_requested():
-        return api_error(403, str(error))
+        return api_error(code, str(message))
     else:
-        return render_template('403.html', error=error), 403
+        return render_template(template, error=message), code
 
 
-def page_not_found(error=None):
-    error = error or 'Oops! The page you are looking for does not exist.'
-    if json_requested():
-        return api_error(404, str(error))
-    else:
-        return render_template('404.html', error=error), 404
+def forbidden(message=None):
+    message = message or 'You shall not pass!'
+    return error(403, message, '403.html')
 
 
-def something_broke(error=None):
-    error = error or 'Oops! Stood up too fast and feeling woozy.'
-    if json_requested():
-        return api_error(500, str(error))
-    else:
-        return render_template('500.html', error=error), 500
+def page_not_found(message=None):
+    message = message or 'Oops! The page you are looking for does not exist.'
+    return error(404, message, '404.html')
+
+
+def something_broke(message=None):
+    message = message or 'Oops! Stood up too fast and feeling woozy.'
+    return error(500, message, '500.html')
