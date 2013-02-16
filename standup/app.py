@@ -34,7 +34,6 @@ def create_app(settings):
     def inject_page():
         return dict(page=int(request.args.get('page', 1)))
 
-
     @app.before_request
     def bootstrap():
         # Imports happen here to avoid circular import
