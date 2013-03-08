@@ -40,7 +40,10 @@ def get_config(key=None):
             print "Setting does not exist."
     else:
         for k, v in app.config.iteritems():
-            print "%s: %s" % (k, str(v))
+            try:
+                print "%s: %s" % (k, str(v))
+            except UnicodeEncodeError:
+                print u'%s:%s' % (k, unicode(v))
 
 
 @manager.command
