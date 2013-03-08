@@ -36,11 +36,7 @@ def jsonify(obj):
 
 def truthiness(str):
     """Returns a boolean from a string"""
-    if isinstance(str, BooleanType):
-        return str
-    else:
-        try:
-            return (str(str).lower() == 'true' or str(str).lower() == 't'
-                    or str == '1')
-        except (TypeError, ValueError):
-            return False
+    try:
+        return str(str).lower() in ['true', 't', '1']
+    except (TypeError, ValueError):
+        return False

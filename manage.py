@@ -40,10 +40,7 @@ def get_config(key=None):
             print "Setting does not exist."
     else:
         for k, v in app.config.iteritems():
-            try:
-                print "%s: %s" % (k, str(v))
-            except:
-                print "%s: (Cannot convert value to string)" % k
+            print "%s: %s" % (k, str(v))
 
 
 @manager.command
