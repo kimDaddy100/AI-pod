@@ -1,5 +1,6 @@
 *.pyc
 *.db
 *.swp
+*.less.css
 .env
 local_settings.py
