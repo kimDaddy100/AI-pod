@@ -26,6 +26,18 @@ SESSION_SECRET = os.environ.get('SESSION_SECRET',
 
 DATABASE_URL = os.environ.get('DATABASE_URL', 'sqlite:///standup_app.db')
 
+# Flask-Funnel settings
+LESS_PREPROCESS = truthiness(os.environ.get('LESS_PREPROCESS', False))
+JAVA_BIN = os.environ.get('JAVA_BIN', 'java')
+YUI_COMPRESSOR_BIN = os.environ.get('YUI_COMPRESSOR_BIN', os.path.realpath(
+    os.path.join(os.path.dirname(__file__), '..', 'bin',
+                 'yuicompressor-2.4.7.jar')))
+
+try:
+    from bundles import *
+except ImportError:
+    pass
+
 try:
     from local_settings import *
 except ImportError:
