@@ -34,7 +34,7 @@ def jsonify(obj):
     return Response(dump, mimetype='application/json')
 
 
-def truthiness(str):
+def truthify(str):
     """Returns a boolean from a string"""
     try:
         return str(str).lower() in ['true', 't', '1']
