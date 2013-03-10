@@ -1,7 +1,7 @@
-import json
 import unittest
 from functools import wraps
 
+import simplejson as json
 from flask import current_app, Request
 from standup import OrderedDict, test_settings
 from standup.apps.status.models import Project, Status
