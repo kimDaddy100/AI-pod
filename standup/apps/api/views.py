@@ -42,7 +42,7 @@ def get_statuses():
     statuses = db.query(Status).filter(Status.reply_to == None).\
     order_by(desc(Status.created)).limit(limit)
 
-    data=OrderedDict()
+    data = OrderedDict()
     for row in statuses:
         id = row.id
         created = row.created.isoformat()

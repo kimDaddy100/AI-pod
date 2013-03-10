@@ -4,8 +4,10 @@ from standup.apps.status.models import Status
 from standup.database.helpers import get_session, paginate
 from standup.tests import BaseTestCase, status, user
 
+
 class FakeException(BaseException):
     pass
+
 
 class HelpersTestCase(BaseTestCase):
     def setUp(self):
