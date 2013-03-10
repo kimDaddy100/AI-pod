@@ -150,4 +150,9 @@ Testing
 
 We use nose for testing. To run the tests, do::
 
-    $ nosetests
+    $ fab test
+
+Remember to run tests before submitting pull requests.
+
+We are trying to make sure to keep test coverage at 100%, so make sure to check
+the coverage report as well.
