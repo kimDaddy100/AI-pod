@@ -277,7 +277,6 @@ class APITestCase(BaseTestCase):
                      is_admin=True, save=True)
 
         uid = u.id
-        aid = a.id
         username = u.username
         adminname = a.username
 
