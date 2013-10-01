@@ -37,4 +37,9 @@ def something_broke(message=None):
 
 
 class ApiError(Exception):
-    pass
+    def __init__(self, *args, **kwargs):
+        super(ApiError, self).__init__(*args)
+        if 'code' in kwargs:
+            self.code = kwargs.pop('code')
+        else:
+            self.code = 400
