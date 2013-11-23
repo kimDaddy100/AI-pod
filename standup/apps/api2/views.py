@@ -34,8 +34,7 @@ def _get_timeline_params():
 
 
 def _get_team():
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     data = request.args if request.method == 'GET' else request.form
 
@@ -57,8 +56,7 @@ def _get_team():
 
 
 def _get_user():
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     data = request.args if request.method == 'GET' else request.form
 
@@ -122,9 +120,9 @@ def _handle_count(qs, max, params):
 @blueprint.route('/statuses/home_timeline.json', methods=['GET'])
 def home_timeline():
     """Get a collection of the most recent status updates."""
-    app = current_app
-    db = get_session(app)
-    MAX = app.config.get('API2_TIMELINE_MAX_RESULTS', TIMELINE_MAX_RESULTS)
+    db = get_session(current_app)
+    MAX = current_app.config.get('API2_TIMELINE_MAX_RESULTS',
+                                 TIMELINE_MAX_RESULTS)
 
     try:
         params = _get_timeline_params()
@@ -148,9 +146,9 @@ def home_timeline():
 @blueprint.route('/statuses/user_timeline.json', methods=['GET'])
 def user_timeline():
     """Get a collection of the user's recent status updates."""
-    app = current_app
-    db = get_session(app)
-    MAX = app.config.get('API2_TIMELINE_MAX_RESULTS', TIMELINE_MAX_RESULTS)
+    db = get_session(current_app)
+    MAX = current_app.config.get('API2_TIMELINE_MAX_RESULTS',
+                                 TIMELINE_MAX_RESULTS)
 
     try:
         params = _get_timeline_params()
@@ -182,9 +180,9 @@ def user_timeline():
 @blueprint.route('/statuses/project_timeline.json', methods=['GET'])
 def project_timeline():
     """Get a collection of the project's recent status updates."""
-    app = current_app
-    db = get_session(app)
-    MAX = app.config.get('API2_TIMELINE_MAX_RESULTS', TIMELINE_MAX_RESULTS)
+    db = get_session(current_app)
+    MAX = current_app.config.get('API2_TIMELINE_MAX_RESULTS',
+                                 TIMELINE_MAX_RESULTS)
 
     try:
         params = _get_timeline_params()
@@ -225,8 +223,8 @@ def project_timeline():
 @blueprint.route('/statuses/team_timeline.json', methods=['GET'])
 def team_timeline():
     """Get a collection of the team's recent status updates."""
-    app = current_app
-    MAX = app.config.get('API2_TIMELINE_MAX_RESULTS', TIMELINE_MAX_RESULTS)
+    MAX = current_app.config.get('API2_TIMELINE_MAX_RESULTS',
+                                 TIMELINE_MAX_RESULTS)
 
     try:
         params = _get_timeline_params()
@@ -260,8 +258,7 @@ def team_timeline():
 @api_key_required
 def create_team():
     """Creates a new team."""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
     team = Team()
 
     team.slug = request.form.get('slug')
@@ -286,8 +283,7 @@ def create_team():
 @api_key_required
 def destroy_team():
     """Removes a team."""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     try:
         team = _get_team()
@@ -307,8 +303,7 @@ def destroy_team():
 @api_key_required
 def update_team():
     """Update a team's info."""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     try:
         team = _get_team()
@@ -341,8 +336,7 @@ def team_members():
 @api_key_required
 def create_team_member():
     """Add a user to the team."""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     try:
         team = _get_team()
@@ -365,8 +359,7 @@ def create_team_member():
 @api_key_required
 def destroy_team_member():
     """Remove a user from the team."""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     try:
         team = _get_team()
@@ -383,8 +376,7 @@ def destroy_team_member():
 @blueprint.route('/info/timesince_last_update.json', methods=['GET'])
 def timesince_last_update():
     """Get the time since the users last update in seconds"""
-    app = current_app
-    db = get_session(app)
+    db = get_session(current_app)
 
     try:
         user = _get_user()
