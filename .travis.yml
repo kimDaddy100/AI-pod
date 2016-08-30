@@ -1,18 +1,6 @@
-sudo: no
-language: python
-python: "3.5"
-
-env:
-  global:
-    - PIP_DOWNLOAD_CACHE="pip_cache"
-    - SECRET_KEY="foo"
-
-cache:
-  directories:
-    - pip_cache
-
-install: pip install -r requirements-dev.txt
-
-before_script: python manage.py collectstatic --noinput
-
-script: py.test
+services: docker
+before_install: 
+  - docker -v
+  - docker-compose -v
+install: make build
+script: make test-image
