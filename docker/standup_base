@@ -20,14 +20,17 @@ RUN apt-get update && \
                     npm gettext libpq-dev postgresql-client supervisor && \
     rm -rf /var/lib/apt/lists/*
 
-# First copy requirements.txt so we can take advantage of docker caching.
+# First copy package.json and requirements.txt so we can take advantage
+# of docker caching.
 COPY package.json ./
-RUN npm install
-
 COPY requirements.txt ./
 RUN pip3 install --require-hashes --no-cache-dir -r requirements.txt
 
 COPY . /app
+
+# Run npm install here, so node_modules doesn't get stomped on by copying
+# over /app.
+RUN npm install
 
 # process static files
 RUN bin/phb-manage.sh collectstatic --noinput
