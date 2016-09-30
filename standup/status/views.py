@@ -272,7 +272,7 @@ def robots_txt(request):
     return HttpResponse(content, content_type='text/plain')
 
 
-def error_view(request):
+def errormenow(request):
     # This is an intentional error designed to kick up the error page because otherwise it's
     # difficult to test.
     1 / 0  # noqa

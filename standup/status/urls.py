@@ -29,6 +29,6 @@ urlpatterns = [
     url(r'^robots\.txt$', views.robots_txt),
 ]
 
-if settings.DEBUG or getattr(settings, 'SITE_TITLE', '').endswith('-stage'):
+if getattr(settings, 'SITE_TITLE', '').endswith('-stage'):
     # This is for debugging, so we only want it running in dev and in stage environments.
-    urlpatterns.append(url(r'^errormenow$', views.error_view))
+    urlpatterns.append(url(r'^errormenow$', views.errormenow))
