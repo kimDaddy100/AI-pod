@@ -82,4 +82,10 @@ docs: .docker-build
 	${DOCKERCOMPOSE} run web $(MAKE) -C docs/ clean
 	${DOCKERCOMPOSE} run web $(MAKE) -C docs/ html
 
+createsuperuser: .docker-build
+	@echo "Create a superuser account for Standup local dev."
+	${DOCKERCOMPOSE} run web ./manage.py createsuperuser
+	@echo ""
+	@echo "Use that account to log into the admin at http://localhost:8000/admin/ to sign in."
+
 .PHONY: default clean build-base build docs lint run shell test test-coverage restore-db rebuild
