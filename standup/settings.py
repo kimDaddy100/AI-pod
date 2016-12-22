@@ -138,6 +138,8 @@ DATABASES = {
                       default='sqlite:///db.sqlite3')
 }
 
+print(DATABASES)
+
 CACHES = {
     'default': config('CACHE_URL',
                       parser=django_cache_url.parse,
