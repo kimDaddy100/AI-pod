@@ -11,6 +11,7 @@ DROP_TABLES = """\
     DROP TABLE IF EXISTS social_auth_usersocialauth CASCADE;
 """
 
+
 class Migration(migrations.Migration):
 
     dependencies = [
