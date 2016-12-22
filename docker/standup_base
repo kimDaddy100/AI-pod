@@ -21,7 +21,7 @@ RUN update-alternatives --install /bin/sh sh /bin/bash 10
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
                     build-essential python3-{dev,pip,setuptools} nodejs-legacy \
-                    npm gettext libpq-dev postgresql-client supervisor && \
+                    npm gettext libpq-dev postgresql-client supervisor less && \
     rm -rf /var/lib/apt/lists/*
 
 # First copy requirements.txt so we can take advantage of docker caching.
