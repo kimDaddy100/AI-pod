@@ -56,6 +56,31 @@ Example::
   $ ./bin/standup-cmd localhost:8000 ou812 willkg sumo "hi."
 
 
+To sign into your local dev environment, you can do one of two things:
+
+1. (Easy) Create a staff account you can log in with using the /admin/ signin
+   form::
+
+     $ make createsuperuser
+
+   Then use the username and password to log into
+   `<http://localhost:8000/admin/>`_.
+
+2. (Complicated) Create a `Auth0 <https://auth0.com>`_ account, set up a
+   client for your Standup local dev instance, then write a ``.env`` file
+   with the following::
+
+     AUTH0_CLIENT_ID=foo
+     AUTH0_CLIENT_SECRET=foo
+     AUTH0_DOMAIN=foo
+     AUTH0_CALLBACK_URL=http://localhost:8000/auth/login
+
+   replacing ``foo`` with appropriate values.
+
+   Then you can sign in to your local dev instance using the "Sign in"
+   button.
+
+
 Configuration
 =============
 
