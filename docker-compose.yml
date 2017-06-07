@@ -41,6 +41,7 @@ services:
   assets:
     image: local/standup_builder
     environment:
+      - SITE_URL=http://localhost:8000/
       - DEBUG=False
       - SECRET_KEY=foo
       - DATABASE_URL=sqlite://
