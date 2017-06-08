@@ -33,7 +33,6 @@ DEBUG = config('DEBUG', default='false', parser=bool)
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', parser=ListOf(str), default='localhost')
 ENFORCE_HOSTNAME = config('ENFORCE_HOSTNAME', parser=ListOf(str), raise_error=False)
 SITE_TITLE = config('SITE_TITLE', default='Standup')
-SITE_URL = config('SITE_URL')
 
 # Application definition
 
@@ -216,8 +215,10 @@ CSP_STYLE_SRC = (
 CSP_FONT_SRC = (
     "'self'",
 )
-CSP_FORM_ACTION = ("'self'", SITE_URL) if SITE_URL else ("'self'",)
-CSP_CONNECT_SRC = ("'self'", SITE_URL) if SITE_URL else ("'self'",)
+CSP_FORM_ACTION = (
+)
+CSP_CONNECT_SRC = (
+)
 CSP_SCRIPT_SRC = (
     "'self'",
 )
