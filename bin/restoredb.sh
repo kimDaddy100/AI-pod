@@ -19,6 +19,7 @@ cid="$(${DOCKER} ps --filter name=standup_db_1 --filter status=running -q)"
 # If the db isn't started, start it up and then grab the container id
 if [ "$cid" == "" ]; then
     ${DC} up -d db
+    urlwait
     cid="$(${DOCKER} ps --filter name=standup_db_1 --filter status=running -q)"
 fi
 
