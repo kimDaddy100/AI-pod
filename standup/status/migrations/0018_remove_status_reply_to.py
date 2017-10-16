@@ -8,7 +8,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('status', '0017_fix replies'),
+        ('status', '0017_fix_replies'),
     ]
 
     operations = [
